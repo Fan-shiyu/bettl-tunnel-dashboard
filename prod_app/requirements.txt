@@ -1,0 +1,20 @@
+# Runtime dependencies of prod_app and bettl_agent for the deployed app (Streamlit Community Cloud) on the serving package.
+# Basis: tests/serving/evidence/EV-S12_runtime_imports.py lists the distributions loaded at run time; versions are the ones
+# the foundation, EDA and agent rounds were built and tested with (requirements-eda.txt, requirements-agent.txt).
+# No test or build tools (pytest, playwright). DuckDB must stay at the foundation's version: the serving database file
+# is written by it.
+streamlit==1.67.0
+duckdb==2.0.0
+pandas==3.1.1
+numpy==2.5.5
+pyarrow==26.0.1
+plotly==7.1.0
+pydantic==2.14.4
+scipy==1.18.1
+anthropic==2.15.0
+python-dotenv==1.2.3
+PyYAML==6.0.3
+# DuckDB imports pytz to return TIMESTAMP WITH TIME ZONE values; pandas 3 no longer installs it (found by EV-S12_fresh_venv)
+pytz==2026.6
+# deploy/fetch_data.py (release download); also a Streamlit dependency
+requests==2.34.2

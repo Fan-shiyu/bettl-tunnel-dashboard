@@ -1,0 +1,38 @@
+# Guided tour (round 11): six steps through the main findings. Every number is filled at runtime from a registered function
+# (no hard-coded numbers). Sources: fn (function id), params, metric or row/col, unit (days or hours from seconds), decimals.
+# A step may name a condition that must hold for its text to be true; otherwise its fallback text is shown.
+steps:
+  - page: P2
+    element: P2-C2
+    text: "One system, public address and alarm, caused {share}% of all warning hours."
+    numbers:
+      share: {fn: driver_summary, params: {pareto: hours}, row: 0, col: share_pct, decimals: 1}
+  - page: P3
+    element: P3-C3
+    text: "Tube 1 fan 14 was out of service for {days} days without any warning."
+    numbers:
+      days: {fn: safety_margin_kpis, metric: P3-K1, unit: days, decimals: 1}
+  - page: P4
+    element: P4-C1
+    text: "The standby drainage pumps have not run for {pump_days} days and the fire pumps have not had a counted run for {fire_days} days."
+    numbers:
+      pump_days: {fn: standby_kpis, metric: P4-K1, decimals: 0}
+      fire_days: {fn: standby_kpis, metric: P4-K2, decimals: 0}
+  - page: P5
+    element: P5-C3
+    text: "All {n_off} detectors with fault reporting switched off show real problems: missed trains or false detections."
+    numbers:
+      n_off: {fn: detection_kpis, metric: H-K7-of, decimals: 0}
+      n_problem: {fn: detection_kpis, metric: H-K7, decimals: 0}
+    require_equal: [n_off, n_problem]
+    fallback: "{n_problem} of the {n_off} detectors with fault reporting switched off show real problems: missed trains or false detections."
+  - page: P6
+    element: P6-C1
+    text: "On 15 July, {components} components went out after a power loss; everything was back after {hours} hours."
+    numbers:
+      components: {fn: event_kpis, params: {episode: "2026-07-15-2001"}, metric: F-K1, decimals: 0}
+      hours: {fn: event_kpis, params: {episode: "2026-07-15-2001"}, metric: F-K3, unit: hours, decimals: 1}
+  - page: P1
+    element: P1-C1
+    text: "Everything that needs attention today, in one place."
+    numbers: {}

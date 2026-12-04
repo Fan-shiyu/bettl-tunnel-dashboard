@@ -1,0 +1,11 @@
+{
+ "file": "bettl_agent/evaluation/calibration_set_r11.json",
+ "copy_of": "prod_output/round11/evaluation/calibration_set.json",
+ "sha256": "a90ac7f95601d1e9a404c417a92a7b9dd69c82fe370338ac05531c1f43d643be",
+ "frozen_at_utc": "2026-12-01T15:40:41.415638+00:00",
+ "items": 20,
+ "good": 10,
+ "bad": 10,
+ "written_by": "separate subagent (Haiku) before any judge run; not edited after freezing",
+ "judge_runs_before_freeze": 0
+}

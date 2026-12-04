@@ -1,0 +1,167 @@
+[
+  {
+    "requirement_id": "FX-01.a",
+    "item": "FX-01",
+    "requirement_text": "Reproduce s2_01_a for the logbook and the test history. Find the cause of the doubling and name the faulty step (script path and line). Output f00_01_cause.md."
+  },
+  {
+    "requirement_id": "FX-01.b",
+    "item": "FX-01",
+    "requirement_text": "Produce corrected tables f00_01_priority_crosstab_logbook.csv and _testhistorie.csv (month, prioklasse, klasse, richting, rows, share). Totals must equal 10,192,491 and 2,441,360, and per-priority totals must equal section 5."
+  },
+  {
+    "requirement_id": "FX-01.c",
+    "item": "FX-01",
+    "requirement_text": "Audit every CSV in ./profile_output/stage2/: decide whether its counts can be reconciled to a known total or recomputed independently, run that check, and report pass, fail or not checkable with a reason. List every file affected by the same bug. Output f00_01_stage2_audit.csv."
+  },
+  {
+    "requirement_id": "FX-02.a",
+    "item": "FX-02",
+    "requirement_text": "Write ./profile_scripts/f00/reconcile.py: dataset row totals; sum-to-total checks for every table where applicable; uniqueness of claim and evidence IDs; every evidence ID cited in claims exists; status rules from section 6. It must run on Stage 2 and F-00 artefacts and exit non-zero on failure."
+  },
+  {
+    "requirement_id": "FX-02.b",
+    "item": "FX-02",
+    "requirement_text": "Run it on both and write reconciliation_report.csv (check, artefact, expected, observed, pass)."
+  },
+  {
+    "requirement_id": "FX-03.a",
+    "item": "FX-03",
+    "requirement_text": "Daily counts per variant, system code and message format, with the number of distinct objects. Output f00_03_failure_daily.csv."
+  },
+  {
+    "requirement_id": "FX-03.b",
+    "item": "FX-03",
+    "requirement_text": "Overlap between the variants (rows only in broad, in both), and the share of each variant on commissioning days (2 to 7 June) versus the operational window. Output f00_03_variant_comparison.csv."
+  },
+  {
+    "requirement_id": "FX-04.a",
+    "item": "FX-04",
+    "requirement_text": "Daily counts of prioklasse 0 and 12 per system code for PLC-format messages. Output f00_04_priority_daily.csv."
+  },
+  {
+    "requirement_id": "FX-04.b",
+    "item": "FX-04",
+    "requirement_text": "Per system code, the switch date: the first day after which the priority 0 share stays below 5% (report sensitivity for 1% and 10%). Output f00_04_switch_dates.csv."
+  },
+  {
+    "requirement_id": "FX-04.c",
+    "item": "FX-04",
+    "requirement_text": "Did the same message types flip? For each combination of object, melding, klasse and richting seen both before and after the switch, report the priority before and after. Output f00_04_flip_check.csv."
+  },
+  {
+    "requirement_id": "FX-05.a",
+    "item": "FX-05",
+    "requirement_text": "Agreement matrix by master list class, prioklasse, message format and richting, with plain messages (M) reported separately and the absence of priority 9 stated. Output f00_05_class_priority_by_format.csv."
+  },
+  {
+    "requirement_id": "FX-05.b",
+    "item": "FX-05",
+    "requirement_text": "Agreement per class (A, kS, vA, S) for PLC-format messages, and a corrected status for Stage 2 S2-01.c with the reason."
+  },
+  {
+    "requirement_id": "FX-06.a",
+    "item": "FX-06",
+    "requirement_text": "List all indicator episodes without an end (Stage 2 found 9) and the next indicator messages after each start. Output f00_06_open_episodes.csv."
+  },
+  {
+    "requirement_id": "FX-06.b",
+    "item": "FX-06",
+    "requirement_text": "Compare two models of the indicator. Pairing model: each level is a separate komt and gaat pair (as Stage 2). Ladder model: the indicator holds one state at a time, and a new level message or a no-action message ends the previous level. Document the indicator message vocabulary used. Compare episode counts, open ends, and the durations of the four reference incidents (section 2). Output f00_06_model_comparison.csv."
+  },
+  {
+    "requirement_id": "FX-06.c",
+    "item": "FX-06",
+    "requirement_text": "Re-run the known-event check (dates: 8 Jun, 15 Jul, 4 Aug, 3 Sep, 9 Sep, 23 Sep, 25 Sep, 26 Sep, 1 Oct, 2 Oct) excluding episodes with an unknown end, with minimum duration sensitivity of 0 seconds, 1 minute and 5 minutes. Keep the provenance labels (official versus other teams). Output f00_06_known_events.csv."
+  },
+  {
+    "requirement_id": "FX-07.a",
+    "item": "FX-07",
+    "requirement_text": "Merge the indicators at T.00, T.10 and T.20 into incidents: an incident is a maximal period during which at least one indicator is at IW or higher. Record start, end, duration, maximum level, hours per level, indicators involved, whether expiry and closure were reached, and the time from IW start to expiry. Do this for both indicator models from FX-06. Output f00_07_incidents.csv."
+  },
+  {
+    "requirement_id": "FX-07.b",
+    "item": "FX-07",
+    "requirement_text": "Sensitivity: merge gap tolerance of 0, 10, 60 and 300 seconds, and minimum incident duration of 0 seconds, 1 minute and 5 minutes; report incident counts for the full period and for the operational window. Output f00_07_sensitivity.csv."
+  },
+  {
+    "requirement_id": "FX-07.c",
+    "item": "FX-07",
+    "requirement_text": "Check that the four reference incidents are reproduced and report any difference."
+  },
+  {
+    "requirement_id": "FX-08.a",
+    "item": "FX-08",
+    "requirement_text": "List the fan objects (system code JLA) per tube; Stage 2 counted 17 per tube where the guide mentions 16. Identify what the extra object is from the master list. Output f00_08_fan_objects.csv."
+  },
+  {
+    "requirement_id": "FX-08.b",
+    "item": "FX-08",
+    "requirement_text": "For each fan, the messages Stage 2 S2-02.f treated as unavailable, and the share of time per state per month. List fans counted as unavailable more than 50% of the time. Output f00_08_fan_states.csv."
+  },
+  {
+    "requirement_id": "FX-08.c",
+    "item": "FX-08",
+    "requirement_text": "Check whether the fan unavailability episodes have missing ends or very long durations."
+  },
+  {
+    "requirement_id": "FX-08.d",
+    "item": "FX-08",
+    "requirement_text": "If a clear definition error is found, re-run the reconstruction with the corrected definition and report the new agreement; otherwise document why it fails. Give a corrected status for S2-02.f. Output f00_08_reproduction_v2.csv."
+  },
+  {
+    "requirement_id": "FX-09.a",
+    "item": "FX-09",
+    "requirement_text": "From the data, determine the message sequence of a test run (which messages and richting values mark the start and the outcome) for each system code with test messages (JLA, JLB, SGA, CSA, and others found). Output f00_09_test_sequences.csv."
+  },
+  {
+    "requirement_id": "FX-09.b",
+    "item": "FX-09",
+    "requirement_text": "Define a test run as starting at a Test actief start; its outcome is the first Test geslaagd (passed), Test niet geslaagd (not passed) or Test onderbroken (interrupted) start within the run, up to a cap of 2 hours (sensitivity 30 minutes and 6 hours). Count runs and outcomes per system, object and month, for the logbook and the test history. Output f00_09_test_runs.csv (run level, local only) and f00_09_test_summary.csv."
+  },
+  {
+    "requirement_id": "FX-09.c",
+    "item": "FX-09",
+    "requirement_text": "Detail the October fan tests per fan: run time, outcome, and the failed runs. Output f00_09_october_fans.csv."
+  },
+  {
+    "requirement_id": "FX-10.a",
+    "item": "FX-10",
+    "requirement_text": "List all message families in system code JPA (drainage): object, melding, klasse, richting, rows, R1 episodes and median duration. Classify each as pump running state, level or sensor state, fault, command or feedback, or other, and give the basis. Output f00_10_jpa_families.csv."
+  },
+  {
+    "requirement_id": "FX-10.b",
+    "item": "FX-10",
+    "requirement_text": "For the pump running states: per pump and per day the number of starts, the run time and the median run duration; identify the north and south pump cellars from zone or building part and say if the pump number (1, 2, 3) can be identified. Output f00_10_pump_daily.csv."
+  },
+  {
+    "requirement_id": "FX-10.c",
+    "item": "FX-10",
+    "requirement_text": "For 23 and 25 September: starts per pump and per hour, and the number of consecutive starts without a stop. Output f00_10_sep_check.csv."
+  },
+  {
+    "requirement_id": "FX-11.a",
+    "item": "FX-11",
+    "requirement_text": "List all R1 episodes longer than 7 days in the groups drainage pumps, component unavailability, Storing and the indicator, with object, start, end and duration. For each, look for evidence of a missing end (for example a later start of the same state without an end in between) and classify it as likely missing end, plausible long state, or unknown. Output f00_11_long_episodes.csv."
+  },
+  {
+    "requirement_id": "FX-11.b",
+    "item": "FX-11",
+    "requirement_text": "Show the effect of a duration cap (none, 7 days, 24 hours) on total hours per group. Output f00_11_cap_sensitivity.csv."
+  },
+  {
+    "requirement_id": "FX-12.a",
+    "item": "FX-12",
+    "requirement_text": "The Notion page Summary lists findings with numbers first. Definitions and the glossary go in an appendix and are labelled Given."
+  },
+  {
+    "requirement_id": "FX-12.b",
+    "item": "FX-12",
+    "requirement_text": "The reconciliation suite confirms unique IDs and that every claim cites existing evidence."
+  },
+  {
+    "requirement_id": "FX-13.a",
+    "item": "FX-13",
+    "requirement_text": "One table of every Stage 2 requirement whose status, numbers or interpretation changes: requirement ID, old status, new status, what changed, evidence IDs. Output f00_13_stage2_errata.csv."
+  }
+]

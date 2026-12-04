@@ -1,0 +1,87 @@
+# English and Dutch terms and abbreviations mapped to catalogue concepts and component words.
+# expand: words added to a catalogue search; components: words added to a component search; definition: glossary key.
+# System codes from dim_label (label_type system_code) are added at load time (code -> English label).
+terms:
+  pa: {expand: [public address, alarm, evacuation], components: [public address], system: PJA}
+  omroepinstallatie: {expand: [public address, alarm, evacuation], components: [public address], system: PJA}
+  omroep: {expand: [public address, alarm], components: [public address], system: PJA}
+  public address: {expand: [public address, alarm, evacuation], components: [public address], system: PJA}
+  iw: {expand: [repair warning, warning, 36-hour], definition: repair warning}
+  herstelwaarschuwing: {expand: [repair warning, warning, 36-hour], definition: repair warning}
+  waarschuwing: {expand: [warning]}
+  waarschuwingen: {expand: [warning, warnings]}
+  oaw: {expand: [closure warning, tube closure], definition: closure warning}
+  buissluiting: {expand: [closure warning, tube closure], definition: closure warning}
+  storing: {expand: [failure, fault]}
+  storingen: {expand: [failures, fault]}
+  niet beschikbaar: {expand: [outage, not available, unavailable], definition: outage}
+  onbeschikbaar: {expand: [outage, not available, unavailable], definition: outage}
+  ventilator: {expand: [fan, ventilation], components: [fan], system: JLA}
+  ventilatoren: {expand: [fan, fans, ventilation], components: [fan], system: JLA}
+  ventilatie: {expand: [fan, ventilation], components: [fan], system: JLA}
+  pomp: {expand: [pump, drainage], components: [pump], system: JPA}
+  pompen: {expand: [pumps, drainage], components: [pump], system: JPA}
+  pompkelder: {expand: [pump cellar, drainage, cellar], components: [pump cellar], system: JPA}
+  bluswaterpomp: {expand: [fire pump, fire main], components: [fire pump], system: SGA}
+  bluswaterpompen: {expand: [fire pump, fire pumps, fire main], components: [fire pump], system: SGA}
+  blusleiding: {expand: [fire main], components: [fire main], system: SGA}
+  treindetectie: {expand: [train detection, detector], components: [train detector], system: CSA}
+  treindetector: {expand: [train detector, detection], components: [train detector], system: CSA}
+  treindetectoren: {expand: [train detectors, detection], components: [train detector], system: CSA}
+  stilstanddetectie: {expand: [standstill detection, train detection], components: [standstill], system: CSA}
+  verlichting: {expand: [lighting, light], components: [lighting], system: EKE}
+  ups: {expand: [battery-backed power, ups, power], components: [ups], system: EUE}
+  noodstroom: {expand: [battery-backed power, ups], components: [ups], system: EUE}
+  brandmeldcentrale: {expand: [fire alarm panel, fire alarm], components: [fire alarm], system: EHA}
+  brandmelding: {expand: [fire alarm], components: [fire alarm], system: EHA}
+  rookluik: {expand: [smoke hatch, smoke exhaust], components: [smoke], system: JLB}
+  rookluiken: {expand: [smoke hatch, smoke exhaust], components: [smoke], system: JLB}
+  stroomstoring: {expand: [power loss, system-wide event, mass event]}
+  spanningsuitval: {expand: [power loss, system-wide event, mass event]}
+  power loss: {expand: [power loss, system-wide event, mass event]}
+  onderhoud: {expand: [maintenance, maintenance mode]}
+  buis: {expand: [tube]}
+  buis 1: {expand: [tube 1, west], location: T.10}
+  buis 2: {expand: [tube 2, east], location: T.20}
+  westbuis: {expand: [tube 1, west], location: T.10}
+  oostbuis: {expand: [tube 2, east], location: T.20}
+  west tube: {expand: [tube 1], location: T.10}
+  east tube: {expand: [tube 2], location: T.20}
+  perron: {expand: [platform, station], location: T.00}
+  veiligheidsmarge: {expand: [safety margin, headroom], definition: headroom}
+  marge: {expand: [safety margin, headroom], definition: headroom}
+  stilgevallen: {expand: [outage, silent outage]}
+  grafiek: {expand: [chart]}
+  datakwaliteit: {expand: [data health, data quality, signal]}
+  meetwaarden: {expand: [measurement, signal]}
+  sensor: {expand: [signal, measurement]}
+  laatst gedraaid: {expand: [last run, exercise, standby]}
+  gedraaid: {expand: [run, exercise]}
+  how often did: {expand: [starts, runs, run hours, per pump]}
+  starts: {expand: [starts, runs, run hours, per pump]}
+  runs: {expand: [runs, starts, run hours, per pump]}
+  run hours: {expand: [run hours, starts, per pump]}
+  draaide: {expand: [run, starts, run hours, per pump]}
+  draaiuren: {expand: [run hours, starts, per pump]}
+  aanslagen: {expand: [starts, per pump]}
+  herstel: {expand: [recovery]}
+  langst: {expand: [longest]}
+  hoeveel: {expand: [how many, count]}
+  repeat offender: {expand: [repeat offenders, fail more than peers]}
+  herhaalstoring: {expand: [repeat offenders, relapse]}
+  precursor: {expand: [precursors, signals before warnings]}
+  voorbode: {expand: [precursors, signals before warnings]}
+definitions:
+  repair warning: "A repair warning (IW, herstelwaarschuwing) says safety equipment must be repaired within 36 hours. When the 36 hours pass, the repair period has expired."
+  closure warning: "A closure warning (OAW) means the control system says a tube must close because too much safety equipment is unavailable."
+  outage: "An outage is a period in which the control system reported a component as not available (niet beschikbaar)."
+  silent outage: "A silent outage is an outage that no warning named as its cause."
+  headroom: "Headroom (safety margin) is how many more failures a safety rule tolerates before it raises a warning. Headroom 1 is a near miss; 0 or below means the rule condition was met."
+  system-wide event: "A system-wide event is a short moment in which many components across several systems became unavailable at once, for example during the power loss of 15 July."
+  exercise: "An exercise is a run of an asset that rarely switches on, such as a standby pump, a fire pump or a fan."
+  detection rate: "The detection rate is how often a train detector fired when its neighbours showed that a train passed."
+  repeat offender: "A repeat offender is a component that fails far more often than similar components of the same type, after a statistical check that limits false alarms."
+  relapse: "A relapse is a component that fails again soon after it came back into service; repeats are classified as scheduled, flapping or true relapse."
+  maintenance mode: "Maintenance mode is a period in which a tube or the platform was switched to maintenance; outages that start inside it are left out by default."
+  commissioning: "Commissioning is the period from 1 to 7 June 2026 before operation started on 8 June; it is left out by default."
+  hypothesis: "A hypothesis label means the classification is inferred from the data rather than logged by the control system."

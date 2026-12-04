@@ -1,0 +1,384 @@
+{
+ "How many warnings were there?": [
+  [
+   {
+    "name": "run_analysis",
+    "input": {
+     "function_id": "warnings_kpis"
+    }
+   }
+  ],
+  [
+   {
+    "name": "get_followup_candidates",
+    "input": {
+     "result_ids": "$results"
+    }
+   }
+  ],
+  [
+   {
+    "name": "final_answer",
+    "input": {
+     "answer": "There were 18 warnings from 8 June to 27 October, all locations, lasting 605.0 hours in total.",
+     "show": "$results",
+     "explanation": {
+      "what_you_see": "",
+      "how_to_read": "",
+      "what_stands_out": "",
+      "what_it_means": "",
+      "caveat": ""
+     },
+     "follow_ups": "$candidates",
+     "assumptions": "",
+     "kind": "answer"
+    }
+   }
+  ]
+ ],
+ "Explain this chart": [
+  [
+   {
+    "name": "explain_element",
+    "input": {
+     "id": "P2-C1"
+    }
+   }
+  ],
+  [
+   {
+    "name": "get_followup_candidates",
+    "input": {
+     "result_ids": "$results"
+    }
+   }
+  ],
+  [
+   {
+    "name": "final_answer",
+    "input": {
+     "answer": "This chart shows how long each warning lasted, compared with the 36-hour repair limit.",
+     "show": "$results",
+     "explanation": {
+      "what_you_see": "One bar per warning, labelled with its start and its cause.",
+      "how_to_read": "The dashed line is the 36-hour repair limit; bars past the line were not repaired in time.",
+      "what_stands_out": "Two bars pass the line, both from the public address and alarm system.",
+      "what_it_means": "Long bars point to repairs that took too long and are worth checking with the maintainer.",
+      "caveat": ""
+     },
+     "follow_ups": "$candidates",
+     "assumptions": "",
+     "kind": "explain"
+    }
+   }
+  ]
+ ],
+ "Which system caused most warning hours?": [
+  [
+   {
+    "name": "run_analysis",
+    "input": {
+     "function_id": "driver_summary",
+     "params": {
+      "pareto": "hours"
+     }
+    }
+   }
+  ],
+  [
+   {
+    "name": "get_followup_candidates",
+    "input": {
+     "result_ids": "$results"
+    }
+   }
+  ],
+  [
+   {
+    "name": "final_answer",
+    "input": {
+     "answer": "Public address and alarm caused most warning hours: 96.1% of all warning hours from 8 June to 27 October, all locations.",
+     "show": "$results",
+     "explanation": {
+      "what_you_see": "",
+      "how_to_read": "",
+      "what_stands_out": "",
+      "what_it_means": "",
+      "caveat": ""
+     },
+     "follow_ups": "$candidates",
+     "assumptions": "",
+     "kind": "answer"
+    }
+   }
+  ]
+ ],
+ "Which system caused most warnings by count?": [
+  [
+   {
+    "name": "run_analysis",
+    "input": {
+     "function_id": "driver_summary",
+     "params": {
+      "pareto": "count"
+     }
+    }
+   }
+  ],
+  [
+   {
+    "name": "get_followup_candidates",
+    "input": {
+     "result_ids": "$results"
+    }
+   }
+  ],
+  [
+   {
+    "name": "final_answer",
+    "input": {
+     "answer": "Counted by number of warnings, Fire main caused the most: 5 warnings from 8 June to 27 October, all locations.",
+     "show": "$results",
+     "explanation": {
+      "what_you_see": "",
+      "how_to_read": "",
+      "what_stands_out": "",
+      "what_it_means": "",
+      "caveat": ""
+     },
+     "follow_ups": "$candidates",
+     "assumptions": "I counted warnings instead of hours, which differs from the dashboard view.",
+     "kind": "answer"
+    }
+   }
+  ]
+ ],
+ "Which components fail far more than similar ones?": [
+  [
+   {
+    "name": "run_analysis",
+    "input": {
+     "function_id": "repeat_offenders"
+    }
+   }
+  ],
+  [
+   {
+    "name": "get_followup_candidates",
+    "input": {
+     "result_ids": "$results"
+    }
+   }
+  ],
+  [
+   {
+    "name": "final_answer",
+    "input": {
+     "answer": "25 components fail far more often than similar components, from 8 June to 27 October, all locations.",
+     "show": "$results",
+     "explanation": {
+      "what_you_see": "",
+      "how_to_read": "",
+      "what_stands_out": "",
+      "what_it_means": "",
+      "caveat": ""
+     },
+     "follow_ups": "$candidates",
+     "assumptions": "",
+     "kind": "answer"
+    }
+   }
+  ]
+ ],
+ "Tell me about tube 1 fan 14": [
+  [
+   {
+    "name": "find_component",
+    "input": {
+     "name": "tube 1 fan 14"
+    }
+   }
+  ],
+  [
+   {
+    "name": "run_analysis",
+    "input": {
+     "function_id": "component_timeline",
+     "params": {
+      "component": "*T.10=JLA100JL14"
+     }
+    }
+   }
+  ],
+  [
+   {
+    "name": "get_followup_candidates",
+    "input": {
+     "result_ids": "$results"
+    }
+   }
+  ],
+  [
+   {
+    "name": "final_answer",
+    "input": {
+     "answer": "Tube 1 fan 14 was out of service for a long time; the timeline shows its failures and outages from 8 June to 27 October.",
+     "show": "$results",
+     "explanation": {
+      "what_you_see": "",
+      "how_to_read": "",
+      "what_stands_out": "",
+      "what_it_means": "",
+      "caveat": ""
+     },
+     "follow_ups": "$candidates",
+     "assumptions": "",
+     "kind": "answer"
+    }
+   }
+  ]
+ ],
+ "Verify test": [
+  [
+   {
+    "name": "run_analysis",
+    "input": {
+     "function_id": "warnings_kpis"
+    }
+   }
+  ],
+  [
+   {
+    "name": "final_answer",
+    "input": {
+     "answer": "There were 999 warnings.",
+     "show": "$results",
+     "explanation": {
+      "what_you_see": "",
+      "how_to_read": "",
+      "what_stands_out": "",
+      "what_it_means": "",
+      "caveat": ""
+     },
+     "follow_ups": "$candidates",
+     "assumptions": "",
+     "kind": "answer"
+    }
+   }
+  ],
+  [
+   {
+    "name": "final_answer",
+    "input": {
+     "answer": "There were 999 warnings.",
+     "show": "$results",
+     "explanation": {
+      "what_you_see": "",
+      "how_to_read": "",
+      "what_stands_out": "",
+      "what_it_means": "",
+      "caveat": ""
+     },
+     "follow_ups": "$candidates",
+     "assumptions": "",
+     "kind": "answer"
+    }
+   }
+  ]
+ ],
+ "*": [
+  [
+   {
+    "name": "search_catalog",
+    "input": {
+     "query": "what needs attention"
+    }
+   }
+  ],
+  [
+   {
+    "name": "run_analysis",
+    "input": {
+     "function_id": "watch_now_kpis"
+    }
+   }
+  ],
+  [
+   {
+    "name": "get_followup_candidates",
+    "input": {
+     "result_ids": "$results"
+    }
+   }
+  ],
+  [
+   {
+    "name": "final_answer",
+    "input": {
+     "answer": "On 27 October 2026, the lowest safety margin was 2 failures, for Tube 1 ventilation; 7 components were out more than 7 days.",
+     "show": "$results",
+     "explanation": {
+      "what_you_see": "",
+      "how_to_read": "",
+      "what_stands_out": "",
+      "what_it_means": "",
+      "caveat": ""
+     },
+     "follow_ups": "$candidates",
+     "assumptions": "",
+     "kind": "answer"
+    }
+   }
+  ]
+ ],
+ "Error test": [
+  [
+   {
+    "name": "raise",
+    "input": {}
+   }
+  ]
+ ],
+ "Decline test": [
+  [
+   {
+    "name": "final_answer",
+    "input": {
+     "kind": "decline",
+     "answer": "I can't give weather forecasts. The data has no weather predictions. I can help with warnings and outages. Ask me about those instead.",
+     "show": [],
+     "explanation": {
+      "what_you_see": "",
+      "how_to_read": "",
+      "what_stands_out": "",
+      "what_it_means": "",
+      "caveat": ""
+     },
+     "follow_ups": [],
+     "assumptions": ""
+    }
+   }
+  ]
+ ],
+ "Contractor test": [
+  [
+   {
+    "name": "final_answer",
+    "input": {
+     "kind": "answer",
+     "answer": "I can't tell you that. The data has no information on contractors. I can show how the fans behave instead.",
+     "show": [],
+     "explanation": {
+      "what_you_see": "",
+      "how_to_read": "",
+      "what_stands_out": "",
+      "what_it_means": "",
+      "caveat": ""
+     },
+     "follow_ups": [],
+     "assumptions": ""
+    }
+   }
+  ]
+ ]
+}

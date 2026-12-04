@@ -1,0 +1,33 @@
+# S8 reductions register: what the deployed (online) version cannot do, compared with the full foundation.
+# Each entry: id, title, the functions (registered ids) and optional parameter pattern it applies to, a plain-language
+# caveat the agent and the app can show (merge note 4 appends it to the result's caveats), the basis (evidence) and
+# which calls it covers (filled in by deploy/equality.py in equality/report.json and probe/report.json).
+# A grid call that is not equal must match an entry here, or the build is changed instead.
+
+reductions:
+  - id: R1
+    title: Minute-level signal detail outside the kept windows
+    functions: [signal_detail]
+    params:
+      signal: {not_in: [177, 182, 382, 394, 412, 658, 664]}
+    caveat: >-
+      In the online version, minute-level measurements are kept only around system-wide events, fan runs and fan tests
+      (and for the signals shown by default on the dashboard). For other signals this view shows only the hours inside
+      those periods, and an hour at the edge of a period is based on fewer minutes. The full analysis shows every hour.
+    basis: >-
+      signal_detail aggregates fact_measurement minute rows per hour at run time. The serving database keeps minute rows
+      only inside the event, event-baseline and fan windows, plus the whole period for the seven signals the grid shows
+      (build_report.json signals_full_period). Probe: for signal 1, 691 of 2,760 hours remain, some of them partial.
+      Signal health pages use the shipped daily statistics and are exact.
+
+  - id: R2
+    title: Sensor readings around a selected warning outside the kept windows
+    functions: [incident_sensors]
+    caveat: >-
+      In the online version, the minute sensor readings around a selected warning are complete only when the warning
+      falls inside a system-wide event window or a fan run; otherwise only the readings inside those periods are shown,
+      which can be none. The warning itself, its timeline and its logbook events are complete.
+    basis: >-
+      incident_sensors reads minute rows through measurement_window_by_object for the hours around the selected warning
+      (filters.selected_id). No dashboard page or evaluated agent question selects a warning; the probe does: of 7
+      differing calls, 2 return no readings and 5 return part of them.

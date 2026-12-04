@@ -1,0 +1,197 @@
+[
+  {
+    "requirement_id": "S2-01.a",
+    "item": "S2-01",
+    "requirement_text": "Cross-tabulate prioklasse by klasse by richting: counts and shares, overall and per month, for logbook and for test history. Output s2_01_a_priority_crosstab_logbook.csv and _testhistorie.csv."
+  },
+  {
+    "requirement_id": "S2-01.b",
+    "item": "S2-01",
+    "requirement_text": "For each prioklasse value: top 25 melding values and top 15 systeem values with row counts, share, and number of distinct objects (zone, object, tag_code). Output s2_01_b_priority_profile_logbook.csv and _testhistorie.csv. Melding, klasse and richting values may be printed (structured categories); if a value looks like free text with a name or initials, suppress it and count it."
+  },
+  {
+    "requirement_id": "S2-01.c",
+    "item": "S2-01",
+    "requirement_text": "Test the hypothesis that the master list class maps to prioklasse as A=1, kS=2, vA=3, S=4, M=9. Build a mapping from logbook rows to master list signals (by object key and by matching the message to the signal description columns). Document the method, the normalisation, and the mapping coverage (share of rows and of distinct object and message pairs). Report the agreement matrix (generic class by prioklasse) and the agreement percentage for each hypothesised pair. If coverage is below 50% of non-train rows, set the status Inconclusive and say why. Output s2_01_c_class_hypothesis.csv and s2_01_c_mapping_coverage.csv."
+  },
+  {
+    "requirement_id": "S2-01.d",
+    "item": "S2-01",
+    "requirement_text": "Characterise prioklasse 0 and 12: for each, the share by klasse, richting, train detection (system code CSA), tag_type, top systeem and month; list the features that separate 0 from 12 (counts and a simple contingency comparison only). Output s2_01_d_prio0_vs_12.csv."
+  },
+  {
+    "requirement_id": "S2-01.e",
+    "item": "S2-01",
+    "requirement_text": "List every logbook row with prioklasse 5 or 8 in the local evidence CSV (structured columns only), and summarise by systeem, melding, klasse and month. Output s2_01_e_prio5_8_rows.csv and s2_01_e_prio5_8_summary.csv."
+  },
+  {
+    "requirement_id": "S2-01.f",
+    "item": "S2-01",
+    "requirement_text": "Repeat a, b and d for the test history, and state whether priority semantics look identical to the logbook (compare the distribution per melding). Output s2_01_f_testhistorie_vs_logbook.csv."
+  },
+  {
+    "requirement_id": "S2-01.g",
+    "item": "S2-01",
+    "requirement_text": "Propose an operational definition of a failure event: a filter on priority, klasse, message family and richting, in a strict and a broad variant, with counts per month and per systeem and the sensitivity between the two. Mark it as a proposal, not a ProRail definition. Output s2_01_g_failure_definition.csv."
+  },
+  {
+    "requirement_id": "S2-02.a",
+    "item": "S2-02",
+    "requirement_text": "Identify the availability indicator objects and messages. Use the dictionary (Systeemcodes installation types that mention availability) and the message texts \"Direct herstel\", \"Herstelperiode verlopen\" and \"Sluiten tunnelbuis\". Report which systeem and tag_code values you found, whether the indicator is per tube or tunnel-wide, and the message vocabulary with counts. Build escalation episodes per object and level (start_utc, end_utc, duration_h, open flags, source file and file_row_number of the start and end rows). If the indicator logs state changes instead of start and end pairs, document that. Output s2_02_a_indicator_objects.csv and s2_02_a_escalation_episodes.csv."
+  },
+  {
+    "requirement_id": "S2-02.b",
+    "item": "S2-02",
+    "requirement_text": "Map all 50 IW-OAW rows to the master list and to the logbook. Per rule row: normalised CIC code, found in master list (yes or no), found in logbook (yes or no), number of logbook rows, number of Niet beschikbaar starts, first and last occurrence, treatment of asterisk variants. Output s2_02_b_rule_coverage.csv."
+  },
+  {
+    "requirement_id": "S2-02.c",
+    "item": "S2-02",
+    "requirement_text": "For every escalation episode at level IW or higher, list candidate drivers: component Niet beschikbaar starts at the message level in the look-back windows of 5, 15 and 60 minutes before the episode start and during the episode, with systeem, object and time offset. Report how many episodes have 0, 1, 2 or more candidates per window and the top candidate systems. Label these candidates, never causes. Output s2_02_c_driver_candidates.csv and s2_02_c_driver_sensitivity.csv."
+  },
+  {
+    "requirement_id": "S2-02.d",
+    "item": "S2-02",
+    "requirement_text": "For each known event date in section 2 (keep the provenance label), report whether an escalation episode overlaps that local calendar day, with start, end and level. Say only match or no match. Output s2_02_d_known_events.csv."
+  },
+  {
+    "requirement_id": "S2-02.e",
+    "item": "S2-02",
+    "requirement_text": "Count the Herstelperiode verlopen episodes and the Sluiten tunnelbuis episodes. For each expired repair period, say whether closure followed in the same episode, and give its duration in hours against the 36 hour limit. Output s2_02_e_expiry_and_closure.csv."
+  },
+  {
+    "requirement_id": "S2-02.f",
+    "item": "S2-02",
+    "requirement_text": "Reproduction test (best effort): for the ventilation rule (3 or more fans in one tube unavailable leads to IW), reconstruct the per-tube count of unavailable fans over time from component states and compare it with the indicator's IW episodes for ventilation: per-minute agreement percentage, start offset distribution, and counterexamples. If the component state data is insufficient, set Not testable with the reason. Output s2_02_f_ventilation_reproduction.csv."
+  },
+  {
+    "requirement_id": "S2-03.a",
+    "item": "S2-03",
+    "requirement_text": "Compare the vocabulary (melding, klasse, richting, systeem sets and the priority distribution) of the test history before and after 8 June, and against the logbook. Output s2_03_a_vocabulary_comparison.csv."
+  },
+  {
+    "requirement_id": "S2-03.b",
+    "item": "S2-03",
+    "requirement_text": "Overlap with the logbook for 1 June to 30 September. Define the overlap key (systeem, tag_code, melding, klasse, richting, instant) and test its sensitivity: exact instant, plus or minus 1 second, plus or minus 5 seconds. Report rows only in the test history, rows only in the logbook, and rows in both, by month and systeem. Output s2_03_b_overlap.csv."
+  },
+  {
+    "requirement_id": "S2-03.c",
+    "item": "S2-03",
+    "requirement_text": "Build a calendar of the zero-row days in the test history (the first run found 84) and compare it with the weekly file boundaries (weeks 01 to 41 from the raw file names): do the gaps align with missing weeks or with quiet days? Output s2_03_c_gap_calendar.csv."
+  },
+  {
+    "requirement_id": "S2-03.d",
+    "item": "S2-03",
+    "requirement_text": "Explain the roughly 14% row loss between the raw weekly files and the cleaned test history, and the 829,253 raw rows that could not be split by the first run. Use aggregate and structural features only (per file and per day row counts, priority, row length, number of tokens, timestamp pattern); never print raw text. Output s2_03_d_cleaning_loss.csv."
+  },
+  {
+    "requirement_id": "S2-03.e",
+    "item": "S2-03",
+    "requirement_text": "Test outcomes: counts of Test actief, Test geslaagd, Test niet geslaagd, Test onderbroken and any other test-related melding values, per systeem and month, in the test history and in the logbook; plus the number of objects with at least one failed test. Output s2_03_e_test_outcomes.csv."
+  },
+  {
+    "requirement_id": "S2-04.a",
+    "item": "S2-04",
+    "requirement_text": "Classify message families for every distinct (melding, klasse, richting) combination: strict pair (komt and gaat alternate), pulse or single edge, command, feedback (Terugmelding), train number, info or other. Give the evidence basis (dictionary or statistics such as the share of starts that have an end and the median gap). Output s2_04_a_message_families.csv."
+  },
+  {
+    "requirement_id": "S2-04.b",
+    "item": "S2-04",
+    "requirement_text": "Analyse unmatched and duplicate starts and ends by month, systeem, object and family. Test whether they concentrate near the observation edges (first and last 24 hours), near local midnight, near known events, near the OPC Storing rows (within 5 minutes) and around 8 June. Output s2_04_b_unmatched_analysis.csv."
+  },
+  {
+    "requirement_id": "S2-04.c",
+    "item": "S2-04",
+    "requirement_text": "Compare candidate episode rules and their effect on durations: R1 strict alternation (a duplicate start is ignored, the earliest start is kept; an end without a start is discarded); R2 restart (a duplicate start closes the open episode at the new start and is flagged; an orphan end is discarded); R3 latest start (a duplicate start replaces the open start). Per systeem report the number of episodes, total hours, median and p95 duration, and the share shorter than 1 second, plus the differences between the rules. Output s2_04_c_rule_comparison.csv."
+  },
+  {
+    "requirement_id": "S2-04.d",
+    "item": "S2-04",
+    "requirement_text": "Backup matching with tolerances of 10, 60 and 300 seconds, for all asset groups that have tag_dubbel = true (find the groups from the data): matched, primary-only and backup-only counts and the offset distribution (median, p95). Output s2_04_d_backup_matching.csv."
+  },
+  {
+    "requirement_id": "S2-04.e",
+    "item": "S2-04",
+    "requirement_text": "Edge handling: number of episodes open at the observation start and end, by systeem. Output s2_04_e_edges.csv."
+  },
+  {
+    "requirement_id": "S2-04.f",
+    "item": "S2-04",
+    "requirement_text": "RVO lag (informative only): for the RVOs dated 1 June to 27 October, find the nearest preceding and the nearest following logbook episode start of the same system (any episode with priority 1 to 4 or Niet beschikbaar) and report the lag in minutes. Treat the code EK* as a wildcard for the energy systems and nvt as unmatched. Use only structured RVO columns. Output s2_04_f_rvo_lag.csv."
+  },
+  {
+    "requirement_id": "S2-04.g",
+    "item": "S2-04",
+    "requirement_text": "Prototype episode table with rule R1 as the default (mark it a default) for three groups: drainage pumps, component unavailability (Niet beschikbaar), and Storing. Columns: episode_id, group, systeem, tag_code, tag_dubbel, start_utc, end_utc, duration_s, open_start, open_end, rule, start_source_file, start_file_row_number, end_source_file, end_file_row_number. Output s2_04_g_prototype_episodes.parquet (local only, never uploaded) and s2_04_g_summary.csv."
+  },
+  {
+    "requirement_id": "S2-05.a",
+    "item": "S2-05",
+    "requirement_text": "Aggregation matrix: per month and signal, which of the aggregation types in type_meting are present (list the actual values) and the row counts, and whether Min is at most Average is at most Max (count violations per month). Output s2_05_a_aggregation_matrix.csv and s2_05_a_minavgmax_check.csv."
+  },
+  {
+    "requirement_id": "S2-05.b",
+    "item": "S2-05",
+    "requirement_text": "Effective resolution: for 3 sample local days per month (the 10th, 17th and 24th), for every signal, per aggregation type: the share of consecutive timestamp pairs where the value changed and the mean run length of identical values. Classify signals as updating about every minute, about every 15 minutes, or constant. Test the hypothesis that June to August values are 15 minute data repeated to minute timestamps. Compare June to August with September and report by signal group (the dictionary column signaalgroep). Output s2_05_b_effective_resolution.csv and s2_05_b_summary.csv."
+  },
+  {
+    "requirement_id": "S2-05.c",
+    "item": "S2-05",
+    "requirement_text": "The exact local and UTC clock times of the 8 missing timestamps per day in June to August, for all days (not a sample). Confirm whether they are identical across days and signals, and check other months and 25 Oct. Output s2_05_c_missing_slots.csv."
+  },
+  {
+    "requirement_id": "S2-05.d",
+    "item": "S2-05",
+    "requirement_text": "Sentinel register: for 327680, -1, 9999, 65535 and any other value found by a data-driven check (a value that repeats exactly across many signals with different units, or that is the extreme value of many signals): affected signals, rows, months, units, whether it appears in all aggregation types, and the counts of values just before and after. Label each Candidate sentinel, Valid value or Unknown. Never give a verdict without documentation. Output s2_05_d_sentinel_register.csv."
+  },
+  {
+    "requirement_id": "S2-05.e",
+    "item": "S2-05",
+    "requirement_text": "Nulls: null Meting by signal, month and aggregation type, runs of consecutive nulls (count and maximum length), and timestamps at which many signals are null at once. Output s2_05_e_nulls.csv."
+  },
+  {
+    "requirement_id": "S2-05.f",
+    "item": "S2-05",
+    "requirement_text": "Constant signals: classify each signal as constant for the whole period, mostly constant (99% or more the same value), or changing. Output s2_05_f_constant_signals.csv."
+  },
+  {
+    "requirement_id": "S2-05.g",
+    "item": "S2-05",
+    "requirement_text": "Range sanity: per signal min, max, p0.1 and p99.9 and the unit; compare with a plausibility table that you propose and document (for example frequency near 50 Hz, cosine phi between -1 and 1, percentages between 0 and 100, non-negative currents). Flag signals outside it. Output s2_05_g_range_check.csv and s2_05_g_plausibility_table.csv."
+  },
+  {
+    "requirement_id": "S2-05.h",
+    "item": "S2-05",
+    "requirement_text": "A short list of validity rules for the future pipeline (what to flag or exclude), each tied to evidence IDs. Output s2_05_h_validity_rules.md (local)."
+  },
+  {
+    "requirement_id": "S2-06.a",
+    "item": "S2-06",
+    "requirement_text": "Match logbook keys to the master list. The first run built the key as *systeem=tag_code with the backup marker stripped, and found only 51.5% of 914 observed objects in the 473-row sheet. Rebuild the key against the full master list (derive the 3-letter system code from tag_code and verify). Report the match by distinct key and weighted by rows, for the logbook and the test history, with and without backup handling. Output s2_06_a_logbook_match.csv."
+  },
+  {
+    "requirement_id": "S2-06.b",
+    "item": "S2-06",
+    "requirement_text": "Classify the unmatched logbook keys (not in the master list, formatting difference, train detection section, test object, other) and list the top 50 by row count. Output s2_06_b_unmatched_logbook_keys.csv."
+  },
+  {
+    "requirement_id": "S2-06.c",
+    "item": "S2-06",
+    "requirement_text": "Explain the unmatched setpoint names (82 of 899 in the first run): backup variants versus genuinely absent; check against dictionary sheet Setpoints and the master list. Output s2_06_c_setpoints_unmatched.csv."
+  },
+  {
+    "requirement_id": "S2-06.d",
+    "item": "S2-06",
+    "requirement_text": "Resolve the IW-OAW codes to the master list and the logbook, and document the key format differences. Output s2_06_d_iw_oaw_keys.csv."
+  },
+  {
+    "requirement_id": "S2-06.e",
+    "item": "S2-06",
+    "requirement_text": "Map the RVO CIC-deelsysteem values (SCA, SGA, EKE, EK*, SMC, JPA, JLA, CCA, PJA, nvt) to the dictionary system codes and to the logbook system codes; flag wildcards and non-matches. Output s2_06_e_rvo_system_map.csv."
+  },
+  {
+    "requirement_id": "S2-06.f",
+    "item": "S2-06",
+    "requirement_text": "Draft the asset dimension rules: a unified object key, backup handling, location (building part code, kilometre), PLC, typical, system. Report how many objects have complete attributes. Output s2_06_f_asset_dimension_draft.csv and s2_06_f_rules.md."
+  }
+]

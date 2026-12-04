@@ -1,0 +1,166 @@
+[
+  {
+    "requirement_id": "F1-01",
+    "text": "dim_object. Grain: one logical object. Sources: the master list (Signalenoverzicht ProRail) and every object key observed in the logbook and test history. Key object_key = \"*\" + building part code + \"=\" + tag code without backup marker (the F-00 format, for example *T.81=JPA600-JP001). Columns: object_key, building_part, tube (1, 2, platform, other; from the dictionary), zone, system_code, tag_code, description (master list object description), typical, object_class (physical_fan, ventilation_system, drainage_pump, availability_indicator, train_detector, public_address, other; document the rule, based on typical and description), kilometre, plc, has_backup, in_master_list, in_rules, first_seen_utc, last_seen_utc, logbook_rows_primary."
+  },
+  {
+    "requirement_id": "F1-02",
+    "text": "dim_system. Grain: system code. Columns: system_code, name_nl (dictionary Systeemcodes), name_en (short plain English gloss, labelled as a proposal), objects, logbook_rows_primary, in_rules."
+  },
+  {
+    "requirement_id": "F1-03",
+    "text": "dim_rule. Grain: one IW-OAW workbook row (50). Columns: rule_id, object_key (normalised), raw CIC code, level (IW or OAW), description, threshold text, matched_in_dim_object."
+  },
+  {
+    "requirement_id": "F1-04",
+    "text": "dim_calendar. Grain: local day from 2025-12-29 to 2026-10-27. Columns: local_date, window (section 2), is_go_live, is_strike, is_clock_change, known_event_label, known_event_provenance, has_logbook, has_test_history, logbook_rows, test_history_rows."
+  },
+  {
+    "requirement_id": "F1-05",
+    "text": "dim_priority_regime. Grain: system code. Recompute the switch date of PLC-format priority 0 to 12 (first day after which the priority 0 share of 0 and 12 stays below 5%, with 1% and 10% as sensitivity). Columns: system_code, switch_date_5pct, switch_date_1pct, switch_date_10pct, note."
+  },
+  {
+    "requirement_id": "F1-06",
+    "text": "fact_event. Grain: one source row of the cleaned logbook or test history. Columns: event_id (stream + \":\" + file_row_number), stream, ts_utc, local_date, window, object_key, tag_dubbel, is_primary_for_analysis, system_code, building_part, zone, melding, klasse, richting, prioklasse, treinnummer, message_format (plc, system, other), master_class (A, kS, vA, S, M, unmapped; mapping method from Stage 2 S2-01.c, recomputed and documented), message_family (strict_pair, pulse, command, feedback, train_number, train_routine, other; rules recomputed from the Stage 2 family logic and documented), is_train_routine, is_test_message, failure_strict, failure_broad (decision 9; always false for stream testhistorie by default, with the would-be value stored in failure_strict_if_included), priority_regime (before or after the switch date of its system)."
+  },
+  {
+    "requirement_id": "F1-07",
+    "text": "fact_episode. Grain: one R1 state interval, logbook only, all strict_pair families except train routine and train number. State key: object_key, tag_dubbel, melding, klasse. R1: a komt opens the state; a duplicate komt while open is ignored (count it in duplicate_starts); the next gaat closes it; a gaat without an open state is discarded (count these per state key in a separate table fact_orphan_end_counts). Columns: episode_id, object_key, tag_dubbel, is_primary_for_analysis, state (melding), family_group (pump_running, component_unavailable, storing, indicator_level, other_state), start_utc, end_utc, duration_s, end_status (closed, unknown_end), start_event_id, end_event_id, duplicate_starts, flicker (under 60 seconds), long (over 7 days), long_class (normal_state for indicator Geen actie and other no-alarm states; missing_end_suspect when another komt of the same state appears inside the interval in the raw sequence; outage_candidate otherwise), window (of the start)."
+  },
+  {
+    "requirement_id": "F1-08",
+    "text": "fact_incident. Grain: one merged warning per merge variant. Build from indicator_level episodes at T.00, T.10 and T.20 with level IW or higher (closed episodes only; list unknown-end episodes separately in fact_incident_unknown_end). An incident is a maximal period in which at least one indicator is at IW or higher, merging gaps up to gap_seconds. Columns: incident_id, gap_seconds (0, 10, 60, 300), is_default (gap 10), start_utc, end_utc, duration_h, max_level, hours_iw, hours_expired, hours_oaw, indicators, expiry_reached, closure_reached, iw_to_expiry_h, window, flicker, short."
+  },
+  {
+    "requirement_id": "F1-09",
+    "text": "link_incident_driver. Grain: incident (default variant) by candidate component. Candidates: component_unavailable and storing episodes (primary for analysis) and strict failure events. Relations: start_match (component episode or event starts within 2 seconds of the incident start), end_match (component episode ends within 2 seconds of the incident end), start_near and end_near (within 60 seconds), active_during (component episode started before the incident and overlaps it). Columns: incident_id, object_key, object_class, system_code, family_group, relation, offset_s, in_rules, rank_score. rank_score is a documented proposal (for example both start and end match first, then start match, end match, near matches, active_during), labelled Hypothesis."
+  },
+  {
+    "requirement_id": "F1-10",
+    "text": "fact_test_run. Grain: one test run, logbook and test history. Start: Test actief start (PLC komt); outcome: the first Test geslaagd (passed), Test niet geslaagd (not passed) or Test onderbroken (interrupted) start for the same object before the next run or the cap. Columns: run_id, stream, object_key, object_class, system_code, start_utc, outcome (passed, failed, interrupted, none), outcome_utc, minutes_to_outcome, outcome_cap_0_5h, outcome_cap_2h (default), outcome_cap_6h, window, is_primary_for_analysis."
+  },
+  {
+    "requirement_id": "F1-11",
+    "text": "agg_daily_object and agg_daily_system. Grain: local day by object (primary for analysis only), and local day by system code and tube. Columns: events_total, failure_strict, failure_broad, test_runs, test_failed, and per family_group: starts, closed_hours (clipped to the local day), open_at_day_end, flicker_count; plus component_unavailable_hours."
+  },
+  {
+    "requirement_id": "R-01",
+    "text": "fact_event rows: logbook 10,192,491; test history 2,441,360."
+  },
+  {
+    "requirement_id": "R-02",
+    "text": "logbook rows per prioklasse: 0: 3,696,682; 1: 1,756; 2: 2,976; 3: 1,621; 4: 27,305; 5: 8; 8: 99; 12: 6,462,044; 9: 0."
+  },
+  {
+    "requirement_id": "R-03",
+    "text": "event_id unique."
+  },
+  {
+    "requirement_id": "R-04",
+    "text": "failure_strict is a subset of failure_broad."
+  },
+  {
+    "requirement_id": "R-05",
+    "text": "operational window, logbook, including backup rows: strict 4,190, broad 14,432. Also report the primary-for-analysis counts (no expected value)."
+  },
+  {
+    "requirement_id": "R-06",
+    "text": "commissioning window (2 to 7 Jun), including backup rows: strict 10,891, broad 50,819."
+  },
+  {
+    "requirement_id": "R-07",
+    "text": "master list coverage of logbook rows: about 96.1% (report the exact value)."
+  },
+  {
+    "requirement_id": "R-08",
+    "text": "dim_object: 32 physical fans (16 per tube) and 2 ventilation system objects."
+  },
+  {
+    "requirement_id": "R-09",
+    "text": "dim_object: 6 drainage pumps, 3 north (T.81) and 3 south (T.95), with pump numbers 1 to 3."
+  },
+  {
+    "requirement_id": "R-10",
+    "text": "dim_rule: 50 rows; list unmatched rows."
+  },
+  {
+    "requirement_id": "R-11",
+    "text": "dim_priority_regime: switch date 2026-09-03 for CSA, CUA, EKC, EKE, EUE, JLA, JLB, JPA, SCA and SMC."
+  },
+  {
+    "requirement_id": "R-12",
+    "text": "indicator_level episodes: 319, of which 9 have unknown end."
+  },
+  {
+    "requirement_id": "R-13",
+    "text": "pump_running starts (primary): north pump 3: 14,452 starts and about 238.0 closed run hours; south pump 3: 10,189 starts and about 104.4 hours; pumps 1 and 2 ran only in June (north 8 and 8 starts, south 3 and 11)."
+  },
+  {
+    "requirement_id": "R-14",
+    "text": "pump starts on 25 Oct: north 246, south 383 (all pumps, primary)."
+  },
+  {
+    "requirement_id": "R-15",
+    "text": "episodes longer than 7 days in the groups component_unavailable and indicator_level: 36 (21 component_unavailable including 3 backup rows, 15 indicator_level), and every indicator Geen actie episode is classified normal_state."
+  },
+  {
+    "requirement_id": "R-16",
+    "text": "fact_incident counts (closed only), full period and operational window: gap 0: 47 and 39; gap 10: 39 and 32; gap 60: 32 and 28; gap 300: 28 and 24. Excluding incidents under 60 seconds, gap 10: 23 and 18. Excluding under 300 seconds, gap 10: 12 and 9."
+  },
+  {
+    "requirement_id": "R-17",
+    "text": "reference incidents within 0.1 hours: 15 Jul from 18:01 UTC, 18.44 hours; 4 Aug from 06:01 UTC, 7.85 hours; 26 Sep from 08:19 UTC, 92.62 hours with expiry reached after 36.00 hours; 2 Oct from 11:32 UTC, 480.70 hours with expiry reached after 36.00 hours. No closure reached in the operational window lasting more than 15 seconds."
+  },
+  {
+    "requirement_id": "R-18",
+    "text": "link_incident_driver: the 2 Oct incident has *T.92=PJA000EA01 with both start_match and end_match."
+  },
+  {
+    "requirement_id": "R-19",
+    "text": "link_incident_driver: the 23 Aug incident ending at about 02:54 UTC has an end_match with *T.95=SGA000JP01."
+  },
+  {
+    "requirement_id": "R-20",
+    "text": "fact_test_run, primary, 2 hour cap: logbook 465 runs, test history 83 runs."
+  },
+  {
+    "requirement_id": "R-21",
+    "text": "October test runs: 33 runs; 28 passed, 3 failed (*T.10=JLA100JL02, *T.10=JLA100JL15, *T.20=JLA200JL13), 2 without outcome (the system objects *T.10=JLA100 and *T.20=JLA200); *T.10=JLA100JL14 has no October run. Outer fans JL01 and JL16 take about 5 minutes, others about 10."
+  },
+  {
+    "requirement_id": "R-22",
+    "text": "sum-to-total: agg_daily_object sums equal fact_event and fact_episode totals (failure counts, starts, hours)."
+  },
+  {
+    "requirement_id": "R-23",
+    "text": "referential integrity: every object_key in fact tables exists in dim_object or appears in the unmatched list."
+  },
+  {
+    "requirement_id": "R-24",
+    "text": "dim_calendar: one row per day, 304 rows (2025-12-29 to 2026-10-27)."
+  },
+  {
+    "requirement_id": "R-25",
+    "text": "claim and evidence IDs unique; every cited evidence ID exists."
+  },
+  {
+    "requirement_id": "R-26",
+    "text": "no em dash characters in written files."
+  },
+  {
+    "requirement_id": "R-27",
+    "text": "every column of every table is documented in ./foundation/README.md."
+  },
+  {
+    "requirement_id": "R-28",
+    "text": "the verifier spot checks (10) all pass, or failures are listed."
+  },
+  {
+    "requirement_id": "R-29",
+    "text": "duplicate_starts total over all logbook state keys equals the R2 minus R1 difference observed in Stage 2 (51,625) if computed over the same scope; explain any scope difference."
+  },
+  {
+    "requirement_id": "R-30",
+    "text": "every item of the results contract (section 10) is present on the page."
+  }
+]

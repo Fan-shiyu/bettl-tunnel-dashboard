@@ -1,0 +1,346 @@
+{
+ "Budget 1: how many warnings?": [
+  [
+   {
+    "name": "search_catalog",
+    "input": {
+     "query": "number of warnings"
+    }
+   }
+  ],
+  [
+   {
+    "name": "run_analysis",
+    "input": {
+     "function_id": "warnings_kpis"
+    }
+   }
+  ],
+  [
+   {
+    "name": "get_followup_candidates",
+    "input": {
+     "result_ids": "$results"
+    }
+   }
+  ],
+  [
+   {
+    "name": "final_answer",
+    "input": {
+     "answer": "Budget turn 1.",
+     "show": "$results",
+     "explanation": "",
+     "follow_ups": "$candidates",
+     "assumptions": ""
+    }
+   }
+  ]
+ ],
+ "Budget 2: what caused warning hours?": [
+  [
+   {
+    "name": "run_analysis",
+    "input": {
+     "function_id": "driver_summary",
+     "params": {
+      "pareto": "hours"
+     }
+    }
+   }
+  ],
+  [
+   {
+    "name": "get_followup_candidates",
+    "input": {
+     "result_ids": "$results"
+    }
+   }
+  ],
+  [
+   {
+    "name": "final_answer",
+    "input": {
+     "answer": "Budget turn 2.",
+     "show": "$results",
+     "explanation": "",
+     "follow_ups": "$candidates",
+     "assumptions": ""
+    }
+   }
+  ]
+ ],
+ "Budget 3: explain the safety margin chart": [
+  [
+   {
+    "name": "explain_element",
+    "input": {
+     "id": "P3-C1"
+    }
+   }
+  ],
+  [
+   {
+    "name": "get_followup_candidates",
+    "input": {
+     "result_ids": "$results"
+    }
+   }
+  ],
+  [
+   {
+    "name": "final_answer",
+    "input": {
+     "answer": "Budget turn 3.",
+     "show": "$results",
+     "explanation": "",
+     "follow_ups": "$candidates",
+     "assumptions": ""
+    }
+   }
+  ]
+ ],
+ "Budget 4: train detection rate": [
+  [
+   {
+    "name": "search_catalog",
+    "input": {
+     "query": "train detection rate"
+    }
+   }
+  ],
+  [
+   {
+    "name": "run_analysis",
+    "input": {
+     "function_id": "detection_kpis"
+    }
+   }
+  ],
+  [
+   {
+    "name": "get_followup_candidates",
+    "input": {
+     "result_ids": "$results"
+    }
+   }
+  ],
+  [
+   {
+    "name": "final_answer",
+    "input": {
+     "answer": "Budget turn 4.",
+     "show": "$results",
+     "explanation": "",
+     "follow_ups": "$candidates",
+     "assumptions": ""
+    }
+   }
+  ]
+ ],
+ "Budget 5: event recovery": [
+  [
+   {
+    "name": "run_analysis",
+    "input": {
+     "function_id": "event_recovery",
+     "params": {
+      "episode": "2026-08-23-0231"
+     }
+    }
+   }
+  ],
+  [
+   {
+    "name": "get_followup_candidates",
+    "input": {
+     "result_ids": "$results"
+    }
+   }
+  ],
+  [
+   {
+    "name": "final_answer",
+    "input": {
+     "answer": "Budget turn 5.",
+     "show": "$results",
+     "explanation": "",
+     "follow_ups": "$candidates",
+     "assumptions": ""
+    }
+   }
+  ]
+ ],
+ "Budget 6: explain the pump chart": [
+  [
+   {
+    "name": "explain_element",
+    "input": {
+     "id": "P4-C2"
+    }
+   }
+  ],
+  [
+   {
+    "name": "get_followup_candidates",
+    "input": {
+     "result_ids": "$results"
+    }
+   }
+  ],
+  [
+   {
+    "name": "final_answer",
+    "input": {
+     "answer": "Budget turn 6.",
+     "show": "$results",
+     "explanation": "",
+     "follow_ups": "$candidates",
+     "assumptions": ""
+    }
+   }
+  ]
+ ],
+ "Budget 7: priorities": [
+  [
+   {
+    "name": "run_analysis",
+    "input": {
+     "function_id": "priority_ranking",
+     "params": {
+      "lens": "warning"
+     }
+    }
+   }
+  ],
+  [
+   {
+    "name": "get_followup_candidates",
+    "input": {
+     "result_ids": "$results"
+    }
+   }
+  ],
+  [
+   {
+    "name": "final_answer",
+    "input": {
+     "answer": "Budget turn 7.",
+     "show": "$results",
+     "explanation": "",
+     "follow_ups": "$candidates",
+     "assumptions": ""
+    }
+   }
+  ]
+ ],
+ "Budget 8: data health": [
+  [
+   {
+    "name": "search_catalog",
+    "input": {
+     "query": "dead signals"
+    }
+   }
+  ],
+  [
+   {
+    "name": "run_analysis",
+    "input": {
+     "function_id": "signal_status_by_system"
+    }
+   }
+  ],
+  [
+   {
+    "name": "get_followup_candidates",
+    "input": {
+     "result_ids": "$results"
+    }
+   }
+  ],
+  [
+   {
+    "name": "final_answer",
+    "input": {
+     "answer": "Budget turn 8.",
+     "show": "$results",
+     "explanation": "",
+     "follow_ups": "$candidates",
+     "assumptions": ""
+    }
+   }
+  ]
+ ],
+ "Budget 9: tube 1 fan 14": [
+  [
+   {
+    "name": "find_component",
+    "input": {
+     "name": "tube 1 fan 14"
+    }
+   }
+  ],
+  [
+   {
+    "name": "run_analysis",
+    "input": {
+     "function_id": "component_profile",
+     "params": {
+      "component": "*T.10=JLA100JL14"
+     }
+    }
+   }
+  ],
+  [
+   {
+    "name": "get_followup_candidates",
+    "input": {
+     "result_ids": "$results"
+    }
+   }
+  ],
+  [
+   {
+    "name": "final_answer",
+    "input": {
+     "answer": "Budget turn 9.",
+     "show": "$results",
+     "explanation": "",
+     "follow_ups": "$candidates",
+     "assumptions": ""
+    }
+   }
+  ]
+ ],
+ "Budget 10: explain the passage view": [
+  [
+   {
+    "name": "explain_element",
+    "input": {
+     "id": "P5-C4"
+    }
+   }
+  ],
+  [
+   {
+    "name": "get_followup_candidates",
+    "input": {
+     "result_ids": "$results"
+    }
+   }
+  ],
+  [
+   {
+    "name": "final_answer",
+    "input": {
+     "answer": "Budget turn 10.",
+     "show": "$results",
+     "explanation": "",
+     "follow_ups": "$candidates",
+     "assumptions": ""
+    }
+   }
+  ]
+ ]
+}

@@ -1,0 +1,20 @@
+data/
+Information students ProRail Data Challenge 2026.pdf
+ProRail Data Challenge Guide 2026 EN.pdf
+profile_output/
+foundation_output/
+
+# Local exploratory analysis artifacts and Python caches
+eda_output/
+prod_output/
+__pycache__/
+.pytest_cache/
+
+# Playwright MCP session files
+.playwright-mcp/
+
+# Secrets (round 10 chat agent)
+.env
+
+# Streamlit secrets (round 12 deployment); only the .example file is committed
+.streamlit/secrets.toml

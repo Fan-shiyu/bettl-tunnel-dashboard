@@ -1,0 +1,26 @@
+[browser]
+gatherUsageStats = false
+
+[server]
+headless = true
+# No server.address here: Streamlit Community Cloud serves the app itself. The local launchers (eda_app/serve.py,
+# prod_app/serve.py and the test runners) bind to 127.0.0.1.
+enableStaticServing = false
+# AP-1: the source file watcher blocks the server while a new session starts
+# (the repository sits in a synced folder). Restart the app after code changes.
+fileWatcherType = "none"
+runOnSave = false
+
+[client]
+showErrorDetails = false
+showSidebarNavigation = false
+# F6 (round 12): viewers see no developer toolbar items and no Deploy button.
+toolbarMode = "viewer"
+
+[theme]
+base = "light"
+primaryColor = "#0072B2"
+backgroundColor = "#F8FAFC"
+secondaryBackgroundColor = "#EDF2F7"
+textColor = "#15283D"
+font = "sans serif"
