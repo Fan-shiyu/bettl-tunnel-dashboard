@@ -6,6 +6,7 @@ Endpoints, as on api.github.com:
     GET /download/{name}                             -> the bytes; refuses requests that still carry the Authorization
                                                         header (as the real storage does); supports Range
 Fault modes: interrupt (the first transfer of each asset stops half way), corrupt (wrong bytes).
+throttle: seconds to sleep between 64 KiB blocks of a download, so concurrent downloads overlap (race tests).
 """
 from __future__ import annotations
 
@@ -14,12 +15,13 @@ import json
 from pathlib import Path
 import re
 import threading
+import time
 
 
 class FakeGitHub:
     def __init__(self, files: dict, token="test-token-123", repo="owner/repo", tag="v1", mode=None, throttle=None):
         self.files = {name: Path(path) for name, path in files.items()}
-        self.token, self.repo, self.tag, self.mode = token, repo, tag, mode
+        self.token, self.repo, self.tag, self.mode, self.throttle = token, repo, tag, mode, throttle
         self.requests = []
         self.interrupted = set()
         self.auth_leaks = 0
@@ -105,6 +107,17 @@ class FakeGitHub:
                     headers = {"Content-Type": "application/octet-stream"}
                     if match:
                         headers["Content-Range"] = f"bytes {start}-{len(data) - 1}/{len(data)}"
+                    if fake.throttle and not name.endswith(".json"):
+                        self.send_response(code)
+                        for k, v in headers.items():
+                            self.send_header(k, v)
+                        self.send_header("Content-Length", str(len(body)))
+                        self.end_headers()
+                        for offset in range(0, len(body), 1 << 16):
+                            self.wfile.write(body[offset:offset + (1 << 16)])
+                            self.wfile.flush()
+                            time.sleep(fake.throttle)
+                        return
                     return self._send(code, body, headers)
                 return self._send(404)
 

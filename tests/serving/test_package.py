@@ -140,3 +140,34 @@ def test_tampered_install_is_reinstalled(tmp_path):
     fetch_data.install_local(out, target, log=lambda *_: None)
     (target / "eda_output" / "serving" / "cache" / "f-abc.pkl").write_bytes(b"short")
     assert fetch_data.install_local(out, target, log=lambda *_: None)["status"] == "installed"
+
+
+def test_concurrent_sessions_download_once(tmp_path, capsys):
+    """Streamlit runs app.py once per browser session; sessions that start together must not clobber one download
+    (Streamlit Cloud first start: the deploy preview, the user's tab and a reconnect all call ensure_data at once)."""
+    import threading
+    root, out, manifest = _packed(tmp_path, big=1_500_000)
+    target = tmp_path / "app"
+    results, errors = [], []
+    with FakeGitHub(_assets(out, manifest), token=TOKEN, throttle=0.01) as gh:
+        start = threading.Barrier(3)
+
+        def session():
+            start.wait()
+            try:
+                results.append(fetch_data.ensure_data("owner/repo", "v1", target, token=TOKEN, api=gh.api, log=lambda *_: None))
+            except Exception as error:  # noqa: BLE001
+                errors.append(f"{type(error).__name__}: {error}")
+
+        threads = [threading.Thread(target=session) for _ in range(3)]
+        for thread in threads:
+            thread.start()
+        for thread in threads:
+            thread.join(120)
+        big_downloads = sum(1 for r in gh.requests if r["path"].startswith("/download/") and not r["path"].endswith(".json"))
+    assert errors == []
+    assert sorted(r["status"] for r in results) == ["cached", "cached", "installed"]
+    assert big_downloads == len(manifest["parts"])
+    db = target / "foundation_output" / "bettl.duckdb"
+    assert fetch_data.sha256_file(db) == next(f["sha256"] for f in manifest["files"] if f["path"].endswith("bettl.duckdb"))
+    assert TOKEN not in capsys.readouterr().out

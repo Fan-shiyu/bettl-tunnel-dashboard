@@ -21,6 +21,7 @@ import os
 from pathlib import Path
 import shutil
 import sys
+import threading
 import time
 import zipfile
 
@@ -29,6 +30,10 @@ TOKEN_ENV = "BETTL_DATA_TOKEN"
 MARKER = ".serving_manifest.json"
 CHUNK = 1 << 20
 STREAM_CHUNK = 1 << 16   # small enough that an interrupted transfer leaves a partial file to resume from
+# Streamlit runs app.py once per browser session, all as threads of one process. On a first start several sessions
+# (deploy preview, the user's tab, a reconnect) call ensure_data together; without this lock they write the same
+# download files and break each other. With it, one session downloads and the others then find the package installed.
+_ENSURE_LOCK = threading.Lock()
 
 
 class FetchError(RuntimeError):
@@ -173,7 +178,9 @@ def install(archive, manifest, root, log=print, tag=None):
     shutil.rmtree(staging, ignore_errors=True)
     db = next((f["sha256"] for f in manifest["files"] if f["path"] == "foundation_output/bettl.duckdb"), None)
     marker = {**{k: manifest[k] for k in ("version", "total_sha256", "source_commit")}, "tag": tag, "db_sha256": db}
-    (root / MARKER).write_text(json.dumps(marker, indent=1), encoding="utf-8")
+    staged_marker = root / (MARKER + ".tmp")
+    staged_marker.write_text(json.dumps(marker, indent=1), encoding="utf-8")
+    os.replace(staged_marker, root / MARKER)   # atomic: another session never reads a half-written marker
     log(f"installed {len(manifest['files'])} files, package {manifest['version']}")
 
 
@@ -185,12 +192,22 @@ def verify_manifest_parts(paths, manifest):
 
 def ensure_data(repo, tag, root, token=None, api=DEFAULT_API, manifest_asset="manifest.json", download_dir=None,
                 token_env=TOKEN_ENV, log=print, deep_check=False):
-    """Make sure the package of release ``tag`` is installed under ``root``. Returns a status dict."""
+    """Make sure the package of release ``tag`` is installed under ``root``. Returns a status dict.
+
+    Serialised by a process-wide lock, so concurrent Streamlit sessions download once (see _ENSURE_LOCK)."""
+    with _ENSURE_LOCK:
+        return _ensure_data(repo, tag, root, token, api, manifest_asset, download_dir, token_env, log, deep_check)
+
+
+def _ensure_data(repo, tag, root, token, api, manifest_asset, download_dir, token_env, log, deep_check):
     secret = _token(token, token_env)
     redact = _Redactor(secret)
     root = Path(root)
     download_dir = Path(download_dir) if download_dir else root / ".serving_download"
     started = time.perf_counter()
+    # Leftovers from an earlier process (for example a download that sessions broke before the lock existed) are not
+    # trusted for resume; retries within this call still resume from their own partial file.
+    shutil.rmtree(download_dir, ignore_errors=True)
     try:
         session = _session(secret)
         assets = _release_assets(session, api, repo, tag, redact)
