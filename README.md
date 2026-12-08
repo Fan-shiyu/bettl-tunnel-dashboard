@@ -6,8 +6,8 @@ for asset managers. It shows what needs attention today, why safety warnings hap
 which standby assets are overdue for a test run, how well the train detectors work, and how the tunnel recovered from a
 power loss. Every number on the dashboard and in the assistant's answers comes from one set of tested analysis functions.
 
-**Live app:** `<live URL, added after deployment>`
-**Access code:** `<access code, added after deployment>`
+**Live app:** https://bettl-tunnel.streamlit.app/
+**Access code:** `123456`
 
 The app sleeps after 12 hours without visitors. The first visit after that wakes it up, which takes a few minutes.
 
