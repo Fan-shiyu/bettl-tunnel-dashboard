@@ -337,13 +337,20 @@ def explain_element(session, id, params=None):
         headline = [{"label": m.label, "value": _round(m.value), "unit": m.unit} for m in focus] + headline
     out = {"id": id, "kind": entry.get("kind"), "page": entry.get("production_page"), "concept": entry.get("concept"),
            "explain_what": entry.get("explain_what"), "explain_how_to_read": entry.get("explain_how_to_read"),
-           "explain_watch_for": entry.get("explain_watch_for"), "caveat": entry.get("caveat"),
+           "explain_watch_for": entry.get("explain_watch_for"), "caveat": _caveat(entry, stored),
            "chart_description": chart, "result_id": stored.result_id, "title": stored.result.title,
            "headline": headline[:8], "key_rows": stored.compact["rows"][:8], "columns": stored.compact["columns"],
            "scope": stored.compact["scope"], "dashboard": stored.compact["dashboard"]}
     if function_id == "component_timeline" and call.get("component"):
         out["component_summary"] = _component_summary(session, call["component"], stored)
     return out
+
+
+def _caveat(entry, stored):
+    """The catalogue caveat plus the result's own caveats (small samples, and in the deployed app the reduction caveats R1
+    and R2), so an explanation names them: the system prompt takes the explanation's caveat from this field."""
+    parts = [entry.get("caveat")] + [c for c in (stored.compact.get("caveats") or []) if c != entry.get("caveat")]
+    return " ".join(p for p in parts if p) or None
 
 
 def _element_variant(id, function_id, call, ctx):

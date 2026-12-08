@@ -257,6 +257,22 @@ def test_ag_u_p9_c2_follows_component_kind():
     assert stored.function_id == "detector_daily_rate" and stored.params == {"detector": DET2.split("=", 1)[1]}
 
 
+def test_ag_u_explain_carries_result_caveats(monkeypatch):
+    """Live smoke test (round 12): in the deployed app (BETTL_SERVING=1) signal_detail for a signal outside the kept minute
+    windows carries the R1 reduction caveat; explaining P9-C2 must pass it on in the caveat field, not only the catalogue's."""
+    from bettl_analytics import registry
+    monkeypatch.setenv("BETTL_SERVING", "1")
+    # The in-process result cache may hold this call from an earlier test without the serving caveat (the deployed app sets
+    # BETTL_SERVING before any call, so it never mixes the two).
+    monkeypatch.setattr(registry, "_RESULT_CACHE", {})
+    energy = "*T.92=EKB001-CU01"
+    session = Session()
+    session.context.focus = {"id": "P9-C2", "name": "Detection rate or signal values", "params": {"component": energy}}
+    out, error = execute(session, "explain_element", {"id": "P9-C2"})
+    assert not error, error
+    assert "online version" in (out["caveat"] or "")
+
+
 def test_ag_u_f3_component_summary_matches_cards():
     """F3: the P9-C1 explanation carries the Component page's cards; tube 1 fan 14 is 142 days unavailable (P9-K2), in an
     outage chain from 8 June whose last piece started on 3 September."""
