@@ -322,6 +322,7 @@ def explain_element(session, id, params=None):
     elif ctx is not None and ctx.component and "component" in _parameter_names(function_id) and not (params or {}).get("component"):
         call["component"] = ctx.component["object_key"]
     call.update(params or {})
+    function_id, call = _element_variant(id, function_id, call, ctx)
     stored = run(session, function_id, call)
     from .visuals import figure_for
     try:
@@ -343,6 +344,28 @@ def explain_element(session, id, params=None):
     if function_id == "component_timeline" and call.get("component"):
         out["component_summary"] = _component_summary(session, call["component"], stored)
     return out
+
+
+def _element_variant(id, function_id, call, ctx):
+    """P9-C2 is the detection rate for a train detector and the measured values for any other component, as on the
+    Component page (prod_app/views/p09_component.py), so its function follows the component instead of the catalogue's
+    detector_daily_rate. Found by the round 12 live smoke test: the Ask icon passed a non-detector component and the
+    detector function refused it."""
+    if id != "P9-C2":
+        return function_id, call
+    component = call.pop("component", None)
+    if component is None and not ({"detector", "signal"} & set(call)) and ctx is not None and ctx.component:
+        component = ctx.component["object_key"]
+    if component is None:
+        return function_id, call
+    from bettl_analytics.queries import production
+    rest = {k: v for k, v in call.items() if k not in ("detector", "signal")}
+    if production._kind(component) == "detector":
+        return "detector_daily_rate", {**rest, "detector": component.split("=", 1)[1]}
+    signal = production.component_signal(component)
+    if signal is None:
+        raise ToolError("This component has no second chart: P9-C2 is shown only for train detectors and components with measurements.")
+    return "signal_detail", {**rest, "signal": signal}
 
 
 def _parameter_names(function_id):

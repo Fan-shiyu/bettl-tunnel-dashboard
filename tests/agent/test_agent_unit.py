@@ -238,6 +238,25 @@ def test_ag_u_f2_explain_follows_page_component():
     assert not error and out["scope"] and any(r.params.get("component") == DET2 for r in other.results.values())
 
 
+def test_ag_u_p9_c2_follows_component_kind():
+    """Live smoke test (round 12): P9-C2 is the detection rate for a train detector and the measured values for other
+    components, as on the Component page. Explaining it for the page's component must run the matching function, not decline."""
+    energy = "*T.92=EKB001-CU01"   # bicycle shed energy monitor unit 1, signal 438
+    session = Session()
+    session.context.focus = {"id": "P9-C2", "name": "Detection rate or signal values", "params": {"component": energy}}
+    session.context.component = {"object_key": energy, "name": "Bicycle shed energy monitor, unit 1 (690 volt distribution)"}
+    out, error = execute(session, "explain_element", {"id": "P9-C2"})
+    assert not error, error
+    stored = next(iter(session.results.values()))
+    assert stored.function_id == "signal_detail" and stored.params == {"signal": 438}
+    detector = Session()
+    detector.context.focus = {"id": "P9-C2", "name": "Detection rate or signal values", "params": {"component": DET2}}
+    out, error = execute(detector, "explain_element", {"id": "P9-C2"})
+    assert not error, error
+    stored = next(iter(detector.results.values()))
+    assert stored.function_id == "detector_daily_rate" and stored.params == {"detector": DET2.split("=", 1)[1]}
+
+
 def test_ag_u_f3_component_summary_matches_cards():
     """F3: the P9-C1 explanation carries the Component page's cards; tube 1 fan 14 is 142 days unavailable (P9-K2), in an
     outage chain from 8 June whose last piece started on 3 September."""
