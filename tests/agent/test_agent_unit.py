@@ -183,8 +183,8 @@ def test_ag_u_grounding_context_and_prompt():
 
 
 def test_ag_u_grounding_scrub():
-    text, changes = grounding.scrub("The fan — tube 1 — failed. See https://example.org/x and /Warnings?focus=P2-C1 now.")
-    assert "—" not in text and "http" not in text and "/Warnings?" not in text
+    text, changes = grounding.scrub("The fan \u2014 tube 1 \u2014 failed. See https://example.org/x and /Warnings?focus=P2-C1 now.")
+    assert "\u2014" not in text and "http" not in text and "/Warnings?" not in text
     assert set(changes) == {"em dash", "link-like text"}
 
 
