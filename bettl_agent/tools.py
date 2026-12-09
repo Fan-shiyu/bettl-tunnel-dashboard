@@ -349,8 +349,18 @@ def explain_element(session, id, params=None):
 def _caveat(entry, stored):
     """The catalogue caveat plus the result's own caveats (small samples, and in the deployed app the reduction caveats R1
     and R2), so an explanation names them: the system prompt takes the explanation's caveat from this field."""
-    parts = [entry.get("caveat")] + [c for c in (stored.compact.get("caveats") or []) if c != entry.get("caveat")]
-    return " ".join(p for p in parts if p) or None
+    base = entry.get("caveat")
+    extra = [c for c in (stored.compact.get("caveats") or []) if c and not _same_caveat(c, base)]
+    return " ".join(p for p in [base, *extra] if p) if extra else base
+
+
+def _same_caveat(a, b):
+    """A result caveat that restates the catalogue caveat (same opening words) is not repeated."""
+    if not a or not b:
+        return False
+    norm = lambda text: " ".join(text.lower().split())  # noqa: E731
+    a, b = norm(a), norm(b)
+    return a == b or a[:30] == b[:30]
 
 
 def _element_variant(id, function_id, call, ctx):
