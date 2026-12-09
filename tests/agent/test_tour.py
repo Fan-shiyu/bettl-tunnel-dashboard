@@ -35,7 +35,7 @@ def test_tour_texts_filled_from_functions():
     assert texts[3].startswith("All 5 detectors with fault reporting switched off")
     assert texts[4] == "On 15 July, 180 components went out after a power loss; everything was back after 17.9 hours."
     assert texts[5] == "Everything that needs attention today, in one place."
-    assert all("—" not in t for t in texts)
+    assert all("\u2014" not in t for t in texts)
 
 
 def test_tour_fallback_when_not_all():

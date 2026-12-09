@@ -198,7 +198,7 @@ def build():
         if not isinstance(related, list) or not 2 <= len(related) <= 4 or any(r not in known for r in related):
             problems.append(f"{name}: related must be 2 to 4 known ids ({related})")
         text = json.dumps(entry, ensure_ascii=False)
-        if "—" in text or "–" in text:
+        if "\u2014" in text or "\u2013" in text:
             problems.append(f"{name}: em or en dash")
         if entry["function_id"] not in REGISTRY:
             problems.append(f"{name}: unknown function {entry['function_id']}")
