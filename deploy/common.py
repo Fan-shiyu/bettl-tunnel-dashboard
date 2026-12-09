@@ -136,7 +136,11 @@ def ensure_catalog(stage):
 
 
 def make_full_stage(fresh=False):
-    if fresh:
+    # Re-export when the stage holds another commit than CODE_REF: a stale full stage made the round 12 equality rerun
+    # compare old full-side code with new serving-side code (9 agent tool calls differed only by the code change).
+    marker = STAGE_FULL / ".stage_commit"
+    wanted = subprocess.run(["git", "rev-parse", CODE_REF], cwd=WORKTREE, check=True, capture_output=True, text=True).stdout.strip()
+    if fresh or (marker.exists() and marker.read_text(encoding="utf-8").strip() != wanted):
         rmtree(STAGE_FULL)
     if not (STAGE_FULL / ".stage_commit").exists():
         export_code(STAGE_FULL)
